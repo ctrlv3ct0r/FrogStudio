@@ -1,0 +1,10 @@
+{
+  "name": "FrogStudio AI",
+  "short_name": "FrogStudio",
+  "description": "Мастерская мультфильма Лягушонок Марк",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101c16",
+  "theme_color": "#14251d",
+  "icons": []
+}
