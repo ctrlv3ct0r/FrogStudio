@@ -1,47 +1,55 @@
-# FrogStudio AI
+# FrogStudio AI — v0.3.0
 
-A mobile-first installable PWA for planning animated scenes and sending images/prompts to public Gradio / Hugging Face Spaces. Designed for the “Лягушонок Марк” project.
+A mobile-first production workspace for the animated story “Лягушонок Марк”.
 
-## MVP
-- Scene list for the story continuation after the mirror scene.
-- Editable director prompt per scene.
-- Upload a start frame from Android.
-- Connect to public Gradio Spaces with `@gradio/client`.
-- Inspect a Space API with `view_api()`.
-- Configure endpoint and JSON argument array using `$IMAGE` and `$PROMPT` placeholders.
-- Preview returned MP4/WebM URLs.
-- Save prompts and settings in local browser storage.
-- Installable PWA.
+## What works in this version
 
-## Important limits
-This app does not provide GPU compute. It calls public Spaces only. Free Spaces can sleep, queue, rate-limit, change APIs, or become unavailable. Wan Spaces expose different endpoint names and parameter orders; use the Space's **Use via API** documentation. The app does not buy credits or make paid requests. No OpenAI API key is embedded. Never put private tokens in a public deployment.
+- Story scenes with editable action prompts and per-scene negative prompts.
+- Scene-specific start frames and generated clips.
+- Local asset library for characters, backgrounds, references and video.
+- IndexedDB storage for project metadata and media blobs.
+- Project export/import as a portable JSON package containing media.
+- Wan 2.2 image-to-video adapter using the public Hugging Face Gradio Space.
+- Queue/status polling through Gradio jobs.
+- Scene sequence view for reviewing and downloading generated clips.
+- Responsive layout for desktop and mobile.
 
-## Run
+## Generation adapter
+
+Default Space: `zerogpu-aoti/wan2-2-fp8da-aoti-faster`, endpoint `/generate_video`.
+
+The current API argument order is taken from the Space's Gradio UI inputs:
+
+1. input image
+2. prompt
+3. steps
+4. negative prompt
+5. duration in seconds
+6. guidance scale
+7. guidance scale 2
+8. seed
+9. randomize seed
+
+The adapter uses the Gradio queue API and downloads the returned video into IndexedDB. Public Spaces may sleep, queue, rate-limit, change their API, or become unavailable. The app does not provide GPU compute and does not guarantee free inference.
+
+## Persistence and portability
+
+Project records and binary media are stored in the browser's IndexedDB. They remain on the same browser/device until site data is cleared. Use **Export** regularly to create a portable project backup. Import restores the project and its media into the current browser.
+
+## Known limitations
+
+- The assembly view orders and previews clips but does not yet render a single merged MP4.
+- The current video adapter is specifically for the Wan Space above. Other models require their own tested adapters and API signatures.
+- The actual Hugging Face GPU run still depends on public Space availability and browser/network access.
+
+## Development
+
 Requires Node.js 18+.
 
 ```bash
 npm install
 npm run dev
-```
-
-## Build
-
-```bash
 npm run build
-npm run preview
 ```
 
-## Deploy free
-Use Cloudflare Pages (build: `npm run build`, output: `dist`) or GitHub Pages. For GitHub Pages set Vite `base` to `/FrogStudio/` and add a deployment workflow.
-
-## Configure a Wan Space
-1. Open a public Gradio Space.
-2. Click **Use via API**.
-3. Copy the endpoint and exact argument order.
-4. In FrogStudio Settings enter `owner/name`, endpoint, and a JSON array matching the API.
-5. Use `"$IMAGE"` and `"$PROMPT"` placeholders.
-
-The Space's own API docs are authoritative; example payloads are not universal.
-
-## License
-MIT
+GitHub Pages deployment uses the repository workflow and Vite base path `/FrogStudio/`.
