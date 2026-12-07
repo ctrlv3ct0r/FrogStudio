@@ -11,3 +11,6 @@
 .frame-window .muted{line-height:1.55}
 .frame-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:16px}
 @media(max-width:520px){.frame-window{padding:13px}.frame-actions{display:grid;grid-template-columns:1fr}.frame-actions button{justify-content:center}}
+
+.batch-button{margin-left:auto;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+@media(max-width:650px){.batch-button{margin-left:0;width:100%;justify-content:center}.section-title{flex-wrap:wrap}}
